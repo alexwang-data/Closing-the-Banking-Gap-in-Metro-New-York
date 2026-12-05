@@ -1,0 +1,12 @@
+package,version
+here,1.0.2
+httr,1.4.7
+jsonlite,2.0.0
+osmdata,0.4.1
+sf,1.0.24
+socratadata,0.1.1
+tidycensus,1.7.5
+tidygeocoder,1.0.6
+tidyverse,2.0.0
+tigris,2.2.1
+usethis,3.2.1
