@@ -13,8 +13,8 @@ This repository stores two large OpenStreetMap files (`Data/*.osm.pbf`) with [Gi
 
 Click the green **Code** button, then **Open with GitHub Desktop**.
 
-**Option 2: Terminal**
 
+**Option 2: Terminal**
 ```
 brew install git-lfs     # macOS (Windows: https://github.com/git-lfs/git-lfs/wiki/Installation)
 git lfs install
