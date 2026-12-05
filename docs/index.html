@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closing the Banking Gap in Metro New York</title>
+  <meta name="description" content="Interactive map of access to banks, credit unions, pawnshops, and check cashers across the New York metro area.">
+
+  <!-- favicon: plum square -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234A1F4F'/%3E%3C/svg%3E">
+
+  <!-- MapLibre GL JS (map library) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="map"></div>
+
+
+  <!-- ============ Layer menu (top-left) ============ -->
+  <div id="layer-panel" class="maplibregl-ctrl layer-panel">
+    <button type="button" class="layer-panel-toggle" aria-expanded="true">Layers</button>
+    <div class="layer-list">
+      <label><input type="checkbox" data-layer="underserved" data-legend="legend-underserved" checked> Underserved Tracts</label>
+      <label><input type="checkbox" data-layer="priority" data-legend="legend-priority"> Priority Score</label>
+      <label><input type="checkbox" data-layer="top10" checked> Top 10% Priority</label>
+      <label><input type="checkbox" data-layer="banks"> Banks &amp; Credit Unions</label>
+      <label><input type="checkbox" data-layer="afs"> Pawnshops &amp; Check Cashers</label>
+    </div>
+  </div>
+
+
+  <!-- ============ Legends (bottom-left): each shows only when its layer is on ============ -->
+  <div id="legends" class="maplibregl-ctrl">
+    <div class="legend" id="legend-underserved">
+      <div class="legend-title">Physical Access</div>
+      <div class="legend-item"><span class="swatch" style="background:#2E4A66"></span>Banking Desert</div>
+      <div class="legend-item"><span class="swatch" style="background:#C0583A"></span>AFS Majority</div>
+      <div class="legend-item"><span class="swatch" style="background:#E6E6E6"></span>Served</div>
+    </div>
+    <div class="legend" id="legend-priority" hidden>
+      <div class="legend-title">Priority Score</div>
+      <div class="legend-item"><span class="swatch" style="background:#4A1F4F"></span>Very High (0.75&ndash;1)</div>
+      <div class="legend-item"><span class="swatch" style="background:#8E5A8B"></span>High (0.50&ndash;0.75)</div>
+      <div class="legend-item"><span class="swatch" style="background:#C29BBE"></span>Moderate (0.25&ndash;0.50)</div>
+      <div class="legend-item"><span class="swatch" style="background:#EBD9E8"></span>Low (0&ndash;0.25)</div>
+    </div>
+  </div>
+
+
+  <!-- ============ Label toggle (top-right, under the info card) ============ -->
+  <div id="label-control" class="maplibregl-ctrl">
+    <button type="button" class="label-toggle">Labels: Off</button>
+  </div>
+
+
+  <!-- ============ Info card (top-right) ============ -->
+  <div id="info-card" class="maplibregl-ctrl info-card">
+    <div class="ic-title">Closing the<br>Banking Gap<br>in Metro New York</div>
+    <div class="ic-by">Alex Mingtao Wang &middot; 2026</div>
+    <p class="ic-hint">Click a tract for details. Switch layers in the menu.</p>
+
+    <details>
+      <summary>Why This Map</summary>
+      <p>Physical access to banking services has been shrinking across the U.S. for over a decade. A Federal Reserve Bank of Philadelphia study found that from 2019 to 2023, New York, New Jersey, and Pennsylvania were among the five states that lost the most bank branches, the same three states that make up metro New York.</p>
+      <p>The Federal Reserve’s Banking Deserts Dashboard tracks this loss by drawing a fixed circle around each neighborhood’s population center. However, a circle can’t show how people actually travel or what they find closer to home. Researchers have also tested the “spatial void hypothesis,” the idea that alternative financial services locate where mainstream services are scarce. I built this map to see where access is weakest, and where a new branch or better banking options could help most.</p>
+      
+      <p>This study makes four contributions:</p>
+      <ol>
+        <li>It measures access by where people live and how they travel, from each tract&rsquo;s population center, along the real street network, using walking routes where many households have no car and driving routes in car-dependent areas.</li>
+        <li>It looks beyond banking deserts to neighborhoods where pawnshops and check cashers outnumber banks and credit unions, which is where most underserved residents live.</li>
+        <li>It models mainstream and alternative services side by side using negative binomial regression, comparing how the same neighborhood characteristics relate to each.</li>
+        <li>It ranks underserved tracts with a priority score and presents them in an interactive web map, giving policymakers, planners, and community lenders a practical starting point for advancing financial inclusion.</li>
+      </ol>
+    </details>
+
+    <details>
+      <summary>Key Findings</summary>
+      <p><b>About 2 million residents are underserved.</b> Roughly 433,000 people live in 113 banking desert tracts, and another 1.6 million live in 373 tracts where alternative services outnumber mainstream ones. Together, that is about 1 in 10 metro residents, almost all in neighborhoods where many households don&rsquo;t own a car.</p>
+      <p><b>Fewer mainstream services in Black, low-income, and transit-dependent neighborhoods.</b> Holding other factors equal, every 10 percentage points more Black residents is associated with 14% fewer banks and credit unions, or about 50% fewer when the share rises from 10% to 60%.</p>
+      <p><b>More alternative services in immigrant and Hispanic neighborhoods.</b> Every 10 points more foreign-born residents is associated with 13% more pawnshops and check cashers. Every 10 points more Hispanic residents is associated with 9% more alternative services and 6% fewer mainstream branches.</p>
+    </details>
+
+    <details>
+      <summary>Methods &amp; Data</summary>
+
+      <h4>Physical Access</h4>
+      <ul>
+        <li><b>Urban vs. Suburban:</b> access depends on how people travel, so tracts where at least 25% of households have no vehicle are urban and evaluated by walking; all others are suburban and evaluated by driving. In the metro, a histogram of car-free shares shows most car-dependent tracts fall below about 20%; the 25% threshold marks where car-light neighborhoods begin.</li>
+        <li><b>Banking Desert:</b> no bank or credit union inside the tract, and none within a 15-minute walk (urban tracts) or a 15-minute drive (suburban tracts), based on travel times along the street network.</li>
+        <li><b>AFS Majority:</b> at least two pawnshops or check cashers, outnumbering banks and credit unions within a 15-minute walk in urban tracts or within the tract boundary in suburban tracts.</li>
+        <li><b>Served:</b> at least one bank or credit union nearby, and they equal or outnumber pawnshops and check cashers.</li>
+      </ul>
+
+      <h4>Priority Score</h4>
+      <div class="ic-formula">Score = (Poverty + AFS Nearby + Population) / 3</div>
+      <p>Poverty reflects households most likely to be unbanked and hit hardest by fees. AFS shows where residents already pay for costly alternatives. Population reflects how many people a new branch could serve.</p>
+      <p>Each factor is a percentile rank from 0 to 1, ranked within each tier (Banking Desert or AFS Majority). Because the factors use different units (percent, number of shops, number of people), percentile ranks put them on equal footing and no extreme value can tip the score, similar to the approach of the CDC Social Vulnerability Index.</p>
+      <p>Scores are grouped into four classes: Low (0&ndash;0.25), Moderate (0.25&ndash;0.50), High (0.50&ndash;0.75), and Very High (0.75&ndash;1). The top 10% of each tier is outlined:</p>
+      <ul>
+        <li><b>Banking Desert:</b> the strongest candidates for a new bank or credit union branch.</li>
+        <li><b>AFS Majority:</b> the strongest candidates for programs that help residents move out of alternative financial services.</li>
+      </ul>
+
+      <h4>Notes</h4>
+      <ul>
+        <li>The analysis covers residential census tracts (at least 500 residents, with enough workers and households for reliable estimates).</li>
+        <li>Distances and travel times are measured from each tract&rsquo;s 2020 Census center of population along the OpenStreetMap street network, using walking routes for urban tracts and driving routes for suburban tracts.</li>
+        <li>Median income is compared with the official metro median household income. Car-free households are weighted by number of households; all other metro figures are population-weighted across 4,761 census tracts in the New York&ndash;Newark&ndash;Jersey City CBSA (35620).</li>
+        <li>The map measures physical access only. It does not account for institution type, opening hours, fees, language services, or online banking.</li>
+      </ul>
+
+      <h4>Data</h4>
+      <p class="ic-src">FDIC Summary of Deposits, 2023; NCUA Call Report, 2023; NYC DCWP, NYS DFS, NJ DOBI, and OpenStreetMap (accessed November 2026); U.S. Census Bureau, ACS 2019&ndash;2023 5-Year Estimates and 2020 Centers of Population.</p>
+    </details>
+
+    <details>
+      <summary>Negative Binomial Regression Results</summary>
+      <p>Incidence rate ratios per 10-point increase. Below 1 = fewer establishments, above 1 = more.</p>
+      <table class="reg-table">
+        <tr><th></th><th>Banks &amp; CUs</th><th>Pawns &amp; CCs</th></tr>
+
+        <tr class="rsec"><td colspan="3">Predictors</td></tr>
+        <tr><td class="rl">Black</td><td>0.86***<span class="ci">[0.83, 0.89]</span></td><td>1.02<span class="ci">[0.96, 1.07]</span></td></tr>
+        <tr><td class="rl">Hispanic</td><td>0.94**<span class="ci">[0.91, 0.98]</span></td><td>1.09**<span class="ci">[1.02, 1.17]</span></td></tr>
+        <tr><td class="rl">Asian</td><td>1.01<span class="ci">[0.97, 1.06]</span></td><td>0.96<span class="ci">[0.88, 1.05]</span></td></tr>
+        <tr><td class="rl">Foreign-born</td><td>1.03<span class="ci">[0.98, 1.08]</span></td><td>1.13**<span class="ci">[1.04, 1.23]</span></td></tr>
+        <tr><td class="rl">Poverty</td><td>0.93*<span class="ci">[0.86, 0.99]</span></td><td>1.06<span class="ci">[0.95, 1.18]</span></td></tr>
+        <tr><td class="rl">Bachelor&rsquo;s+</td><td>1.14***<span class="ci">[1.10, 1.18]</span></td><td>0.94<span class="ci">[0.88, 1.01]</span></td></tr>
+        <tr><td class="rl">Transit Commuters</td><td>0.81***<span class="ci">[0.79, 0.84]</span></td><td>1.04<span class="ci">[0.99, 1.10]</span></td></tr>
+        <tr><td class="rl">Renters</td><td>1.17***<span class="ci">[1.14, 1.20]</span></td><td>1.16***<span class="ci">[1.10, 1.23]</span></td></tr>
+        <tr><td class="rl">Median Age (per 10 yrs)</td><td>1.23***<span class="ci">[1.14, 1.32]</span></td><td>0.90<span class="ci">[0.77, 1.04]</span></td></tr>
+        <tr><td class="rl">Log Population</td><td>1.95***<span class="ci">[1.75, 2.17]</span></td><td>1.63***<span class="ci">[1.32, 2.00]</span></td></tr>
+
+        <tr class="rsec"><td colspan="3">Model fit</td></tr>
+        <tr><td class="rl">N (Tracts)</td><td>4,761</td><td>4,761</td></tr>
+        <tr><td class="rl">AIC</td><td>11903.4</td><td>3492.7</td></tr>
+        <tr><td class="rl">Theta</td><td>0.859</td><td>0.861</td></tr>
+        <tr><td class="rl">Deviance Explained</td><td>18.3%</td><td>19.5%</td></tr>
+        <tr><td class="rl">DHARMa Dispersion</td><td>0.94<span class="ci">(p = 0.38)</span></td><td>0.99<span class="ci">(p = 0.96)</span></td></tr>
+        <tr><td class="rl">Zero-inflation Ratio</td><td>1.01<span class="ci">(p = 0.62)</span></td><td>1.00<span class="ci">(p = 0.92)</span></td></tr>
+        <tr><td class="rl">Max VIF</td><td>3.58<span class="ci">(Foreign-born)</span></td><td>3.56<span class="ci">(Hispanic)</span></td></tr>
+        <tr><td class="rl">Moran&rsquo;s I (Residuals)</td><td>0.000<span class="ci">(p = 0.44)</span></td><td>&minus;0.004<span class="ci">(p = 0.79)</span></td></tr>
+      </table>
+      <p class="ic-src reg-note">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</p>
+      <p class="ic-src reg-note">95% CIs in brackets. White (%) is the reference category.</p>
+      <p class="ic-src reg-note">VIF below 5 indicates no concerning multicollinearity.</p>
+      <p class="ic-src reg-note">Moran&rsquo;s I uses randomized quantile residuals (DHARMa); values near 0 with p &gt; 0.05 indicate no remaining spatial autocorrelation.</p>
+    </details>
+    
+    <details>
+      <summary>References</summary>
+      
+      <h4>Access and Banking Deserts</h4>
+      <ul class="ic-refs">
+        <li>Barca, A., &amp; Hou, H. (2024). <a href="https://www.philadelphiafed.org/community-development/credit-and-capital/u-s-bank-branch-closures-and-banking-deserts" target="_blank" rel="noopener"><i>U.S. bank branch closures and banking deserts</i></a>. Federal Reserve Bank of Philadelphia.</li>
+        <li>Fed Communities. <a href="https://fedcommunities.org/data/banking-deserts/" target="_blank" rel="noopener"><i>Banking deserts dashboard</i></a>. Federal Reserve System.</li>
+      </ul>
+      
+      <h4>Alternative Financial Services</h4>
+      <ul class="ic-refs">
+        <li>Graves, S. M. (2003). <a href="https://www.csun.edu/~sg4002/research/pdf/graves_2003_payday.pdf" target="_blank" rel="noopener">Landscapes of predation, landscapes of neglect: A location analysis of payday lenders and banks</a>. <i>The Professional Geographer, 55</i>(3), 303&ndash;317.</li>
+        <li>Prager, R. A. (2014). <a href="https://www.federalreserve.gov/pubs/feds/2009/200933/200933pap.pdf" target="_blank" rel="noopener">Determinants of the locations of alternative financial service providers</a>. <i>Review of Industrial Organization, 45</i>(1), 21&ndash;38.</li>
+        <li>Smith, T. E., Smith, M. M., &amp; Wackes, J. (2008). <a href="https://www.engineering.upenn.edu/~tesmith/Federal_Reserve_Paper_Draft.pdf" target="_blank" rel="noopener">Alternative financial service providers and the spatial void hypothesis</a>. <i>Regional Science and Urban Economics, 38</i>(3), 205&ndash;227.</li>
+      </ul>
+
+      <h4>Travel Time and Distance</h4>
+      <ul class="ic-refs">
+        <li>Apparicio, P., Abdelmajid, M., Riva, M., &amp; Shearmur, R. (2008). <a href="https://doi.org/10.1186/1476-072X-7-7" target="_blank" rel="noopener">Comparing alternative approaches to measuring the geographical accessibility of urban health services: Distance types and aggregation-error issues</a>. <i>International Journal of Health Geographics, 7</i>, 7.</li>
+        <li>Moreno, C., Allam, Z., Chabaud, D., Gall, C., &amp; Pratlong, F. (2021). <a href="https://doi.org/10.3390/smartcities4010006" target="_blank" rel="noopener">Introducing the &ldquo;15-minute city&rdquo;: Sustainability, resilience and place identity in future post-pandemic cities</a>. <i>Smart Cities, 4</i>(1), 93&ndash;111.</li>
+      </ul>
+      
+      <h4>Statistical Methods</h4>
+      <ul class="ic-refs">
+        <li>Cameron, A. C., &amp; Trivedi, P. K. (2013). <a href="https://api.pageplace.de/preview/DT0400.9781107710849_A24418254/preview-9781107710849_A24418254.pdf" target="_blank" rel="noopener"><i>Regression analysis of count data</i></a> (2nd ed.). Cambridge University Press.</li>
+        <li>Dunn, P. K., &amp; Smyth, G. K. (1996). <a href="https://gksmyth.github.io/pubs/residual.pdf" target="_blank" rel="noopener">Randomized quantile residuals</a>. <i>Journal of Computational and Graphical Statistics, 5</i>(3), 236&ndash;244.</li>
+        <li>Flanagan, B. E., Gregory, E. W., Hallisey, E. J., Heitgerd, J. L., &amp; Lewis, B. (2011). <a href="https://stacks.cdc.gov/view/cdc/134506" target="_blank" rel="noopener">A social vulnerability index for disaster management</a>. <i>Journal of Homeland Security and Emergency Management, 8</i>(1), Article 3.</li>
+        <li>Hartig, F. (2024). <a href="https://CRAN.R-project.org/package=DHARMa" target="_blank" rel="noopener"><i>DHARMa: Residual diagnostics for hierarchical (multi-level / mixed) regression models</i></a> (R package version 0.4.7).</li>
+        <li>Moran, P. A. P. (1950). <a href="https://people.stat.ucla.edu/nchristo/statistics_c173_c273/moran_paper.pdf" target="_blank" rel="noopener">Notes on continuous stochastic phenomena</a>. <i>Biometrika, 37</i>(1&ndash;2), 17&ndash;23.</li>
+        <li>Venables, W. N., &amp; Ripley, B. D. (2002). <a href="https://www.mimuw.edu.pl/~pokar/StatystykaMgr/Books/VenablesRipley_ModernAppliedStatisticsS02.pdf" target="_blank" rel="noopener"><i>Modern applied statistics with S</i></a> (4th ed.). Springer.</li>
+      </ul>
+      
+      </details>
+  </div>
+
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>
