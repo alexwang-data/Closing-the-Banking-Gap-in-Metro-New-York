@@ -1,0 +1,134 @@
+/* Map Styles */
+
+
+/* ---- page and map ---- */
+html, body { margin: 0; height: 100%; }
+#map { position: absolute; inset: 0; }
+
+/* cursor: a ring (SVG) instead of the default hand */
+.maplibregl-canvas-container.maplibregl-interactive,
+.maplibregl-canvas {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='white' stroke-width='3'/%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%23222' stroke-width='1.5'/%3E%3C/svg%3E") 10 10, crosshair !important;
+}
+
+/* popups above the legends and panels */
+.maplibregl-popup { z-index: 99999 !important; }
+
+
+/* ---- shared panel look (layer menu, legends, label button) ---- */
+.layer-panel, .legend, .label-toggle {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+  font: 12px Helvetica, Arial, sans-serif;
+  color: #222;
+}
+
+
+/* ---- layer menu (top-left) ---- */
+.layer-panel { padding: 0; min-width: 190px; }
+.layer-panel-toggle {
+  display: block; width: 100%; padding: 7px 10px; border: none; background: none;
+  font: bold 12px Helvetica, Arial, sans-serif; color: #222; text-align: left; cursor: pointer;
+}
+.layer-panel-toggle::after { content: " \25BE"; color: #999; }           /* down arrow */
+.layer-panel.collapsed .layer-panel-toggle::after { content: " \25B8"; }  /* right arrow */
+.layer-list { padding: 2px 10px 8px; border-top: 1px solid #eee; }
+.layer-panel.collapsed .layer-list { display: none; }
+.layer-list label {
+  display: flex; align-items: center; gap: 6px;
+  padding: 3px 0; cursor: pointer; white-space: nowrap;
+}
+.layer-list input { margin: 0; accent-color: #4A1F4F; cursor: pointer; }
+
+
+/* ---- legends (bottom-left) ---- */
+#legends { display: flex; flex-direction: column; gap: 8px; background: none; box-shadow: none; }
+.legend { padding: 8px 10px; width: 200px; box-sizing: border-box; }
+.legend[hidden] { display: none; }
+.legend-title { font-weight: bold; margin-bottom: 5px; }
+.legend-item { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+.swatch {
+  display: inline-block; width: 14px; height: 14px; flex: none;
+  border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08);
+}
+
+
+/* ---- label toggle button ---- */
+#label-control { background: none; box-shadow: none; }
+.label-toggle { border: none; padding: 6px 10px; cursor: pointer; }
+
+
+/* ---- tract popup ---- */
+.pop { font: 12px Helvetica, Arial, sans-serif; color: #222; min-width: 220px; line-height: 1.4; }
+.pop-county { font-weight: bold; font-size: 13px; }
+.pop-tract { color: #999; font-size: 10px; margin: 2px 0 8px; }
+.pop-table { border-collapse: collapse; width: 100%; }
+.pop-label { color: #666; padding: 3px 14px 3px 0; white-space: nowrap; }        /* keep labels on one line */
+.pop-value { text-align: right; padding: 3px 0; white-space: nowrap; }            /* keep "61.2% (metro avg 31%)" on one line */
+.pop-note { color: #999; font-size: 10px; }
+.pop-hdr {
+  padding: 12px 0 3px; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+  color: #999; border-bottom: 1px solid #ddd;
+}
+
+
+/* ---- info card (top-right) ---- */
+.info-card {
+  background: rgba(255,255,255,0.95); border-radius: 6px; padding: 14px 16px; width: 280px;
+  font: 12px Helvetica, Arial, sans-serif; color: #222; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
+  max-height: 80vh; overflow-y: auto; box-sizing: content-box;
+}
+.ic-title {
+  font-family: Tahoma, Verdana, sans-serif; font-weight: bold; font-size: 22px; line-height: 1.1;
+  text-transform: uppercase; color: #333; text-shadow: 1px 0 0 #9a9a9a; margin-bottom: 8px;
+}
+.ic-by { color: #999; font-size: 11px; margin-bottom: 8px; }
+.ic-hint { font-size: 11px; color: #777; margin: 20px 0 8px; text-wrap: pretty; }
+.info-card summary { cursor: pointer; color: #555; font-size: 11px; font-weight: bold; }
+.info-card h4 {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #999;
+  margin: 10px 0 4px; border-bottom: 1px solid #ddd;
+}
+.info-card p, .info-card li { margin: 8px 0; font-size: 11px; color: #444; line-height: 1.4; text-wrap: pretty; }
+.info-card ul { padding-left: 16px; margin: 4px 0; }
+.info-card ol { padding-left: 18px; margin: 4px 0; }
+.ic-formula { background: #f4f4f4; padding: 6px 8px; border-radius: 4px; font-size: 11px; margin: 4px 0; }
+.ic-src { color: #999 !important; }
+.info-card details + details { margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee; }
+
+
+/* ---- links in the info card ---- */
+.info-card a { color: #8E5A8B; text-decoration: underline; text-underline-offset: 2px; }
+.info-card a:hover { color: #4A1F4F; }
+
+
+/* ---- references: hanging indent ---- */
+.ic-refs { list-style: none; padding-left: 0 !important; }
+.ic-refs li { padding-left: 1.2em; text-indent: -1.2em; font-size: 10.5px !important; }
+
+
+/* ---- regression table (inside the info card) ---- */
+.reg-table { width: 100%; border-collapse: collapse; font-size: 10.5px; margin-top: 4px; }
+.reg-table th { font-weight: bold; color: #555; text-align: right; padding: 3px 2px; border-bottom: 1px solid #ccc; }
+.reg-table td { text-align: right; padding: 3px 2px; vertical-align: top; color: #222; border-bottom: 1px solid #f0f0f0; }
+.reg-table td.rl { text-align: left; color: #555; }
+.reg-table .ci { display: block; font-size: 9.5px; color: #999; }
+.reg-table tr.rsec td {
+  text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em;
+  color: #999; padding-top: 8px; border-bottom: 1px solid #ddd;
+}
+.reg-note { text-align: left; text-wrap: pretty; font-size: 10px !important; margin-top: 6px !important; }
+
+
+/* ---- phone screens (under 600px wide) ---- */
+@media (max-width: 600px) {
+  .info-card { width: 170px; padding: 10px 12px; max-height: 45vh; }
+  .ic-title { font-size: 14px; margin-bottom: 4px; }
+  .ic-by { margin-bottom: 4px; }
+  .ic-hint { display: none; }
+  .label-toggle { padding: 4px 8px; font-size: 11px; }
+  .layer-panel { min-width: 0; }
+  .legend { width: 170px; }
+  .pop-label, .pop-value { white-space: normal; }                                  /* popup rows can wrap on narrow screens */
+}
