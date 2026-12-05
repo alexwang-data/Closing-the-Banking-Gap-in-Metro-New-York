@@ -1,0 +1,9 @@
+package,version
+classInt,0.4.11
+dodgr,0.5.0
+here,1.0.2
+osmextract,0.6.0
+sf,1.0.24
+tidycensus,1.7.5
+tidyverse,2.0.0
+tigris,2.2.1
