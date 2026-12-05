@@ -10,4 +10,5 @@
 This repository stores two large OpenStreetMap files (`Data/*.osm.pbf`) with [Git LFS](https://git-lfs.com).
 
 **Option 1: Clone with GitHub Desktop**
+
 Click the green **Code** button, then **Open with GitHub Desktop**.
