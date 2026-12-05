@@ -20,4 +20,4 @@ brew install git-lfs     # macOS (Windows: https://github.com/git-lfs/git-lfs/wi
 git lfs install
 git clone https://github.com/alexwang-data/Closing-the-Banking-Gap-in-Metro-New-York.git
 ```
-Normally, users don't need the `.osm.pbf` files. Script 03 reads the saved results in `Output/walk_df.rds` and `Output/drive_df.rds`.
+Normally, users don't need the `.osm.pbf` files. Script 03 reads the saved results in `Output/walk_df.rds` and `Output/drive_df.rds` and only uses the street networks if you delete those `.rds` files to rebuild the network analysis.
