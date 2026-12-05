@@ -1,0 +1,13 @@
+{
+  "income": 97334,
+  "car_free": 30.7,
+  "poverty_pct": 12.5,
+  "bach_or_higher_pct": 42.8,
+  "black_pct": 15.1,
+  "hispanic_pct": 25.2,
+  "asian_pct": 11.7,
+  "foreign_born_pct": 29.8,
+  "renter_pct": 47,
+  "public_transit_pct": 25.7,
+  "nyc_bounds": [-74.2556, 40.4961, -73.7004, 40.913]
+}
