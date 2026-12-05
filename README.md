@@ -5,3 +5,9 @@
 </a>
 
 ### [Explore the interactive map →](https://alexwang-data.github.io/Closing-the-Banking-Gap-in-Metro-New-York/)
+
+## 🐑 How to Clone
+This repository stores two large OpenStreetMap files (`Data/*.osm.pbf`) with [Git LFS](https://git-lfs.com).
+
+**Option 1: Clone with GitHub Desktop**
+Click the green **Code** button, then **Open with GitHub Desktop**.
