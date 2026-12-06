@@ -1,5 +1,5 @@
 ## Part 3: Network Accessibility and Priority Scoring___________________________
-# Data accessed: November 2026
+# Data accessed: December 2026
 
 
 # This Script:
