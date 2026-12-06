@@ -38,3 +38,26 @@ Normally, users don't need the `.osm.pbf` files. Script 03 reads the saved resul
 Clone the repository and follow the instructions in `Code/01.*.R` to set up the API keys in `.Renviron`.
 
 Each script installs and loads its own packages and checks for its input files before running. Because the outputs of every script are included in `Output/`, you can run any script on its own.
+
+## 📚 References
+
+### Access and Banking Deserts
+- Barca, A., & Hou, H. (2024). [*U.S. bank branch closures and banking deserts*](https://www.philadelphiafed.org/community-development/credit-and-capital/u-s-bank-branch-closures-and-banking-deserts). Federal Reserve Bank of Philadelphia.
+- Fed Communities. [*Banking deserts dashboard*](https://fedcommunities.org/data/banking-deserts/). Federal Reserve System.
+
+### Alternative Financial Services
+- Graves, S. M. (2003). [Landscapes of predation, landscapes of neglect: A location analysis of payday lenders and banks](https://www.csun.edu/~sg4002/research/pdf/graves_2003_payday.pdf). *The Professional Geographer, 55*(3), 303–317.
+- Prager, R. A. (2014). [Determinants of the locations of alternative financial service providers](https://www.federalreserve.gov/pubs/feds/2009/200933/200933pap.pdf). *Review of Industrial Organization, 45*(1), 21–38.
+- Smith, T. E., Smith, M. M., & Wackes, J. (2008). [Alternative financial service providers and the spatial void hypothesis](https://www.engineering.upenn.edu/~tesmith/Federal_Reserve_Paper_Draft.pdf). *Regional Science and Urban Economics, 38*(3), 205–227.
+
+### Travel Time and Distance
+- Apparicio, P., Abdelmajid, M., Riva, M., & Shearmur, R. (2008). [Comparing alternative approaches to measuring the geographical accessibility of urban health services: Distance types and aggregation-error issues](https://doi.org/10.1186/1476-072X-7-7). *International Journal of Health Geographics, 7*, 7.
+- Moreno, C., Allam, Z., Chabaud, D., Gall, C., & Pratlong, F. (2021). [Introducing the "15-minute city": Sustainability, resilience and place identity in future post-pandemic cities](https://doi.org/10.3390/smartcities4010006). *Smart Cities, 4*(1), 93–111.
+
+### Statistical Methods
+- Cameron, A. C., & Trivedi, P. K. (2013). [*Regression analysis of count data*](https://api.pageplace.de/preview/DT0400.9781107710849_A24418254/preview-9781107710849_A24418254.pdf) (2nd ed.). Cambridge University Press.
+- Dunn, P. K., & Smyth, G. K. (1996). [Randomized quantile residuals](https://gksmyth.github.io/pubs/residual.pdf). *Journal of Computational and Graphical Statistics, 5*(3), 236–244.
+- Flanagan, B. E., Gregory, E. W., Hallisey, E. J., Heitgerd, J. L., & Lewis, B. (2011). [A social vulnerability index for disaster management](https://stacks.cdc.gov/view/cdc/134506). *Journal of Homeland Security and Emergency Management, 8*(1), Article 3.
+- Hartig, F. (2024). [*DHARMa: Residual diagnostics for hierarchical (multi-level / mixed) regression models*](https://CRAN.R-project.org/package=DHARMa) (R package version 0.4.7).
+- Moran, P. A. P. (1950). [Notes on continuous stochastic phenomena](https://people.stat.ucla.edu/nchristo/statistics_c173_c273/moran_paper.pdf). *Biometrika, 37*(1–2), 17–23.
+- Venables, W. N., & Ripley, B. D. (2002). [*Modern applied statistics with S*](https://www.mimuw.edu.pl/~pokar/StatystykaMgr/Books/VenablesRipley_ModernAppliedStatisticsS02.pdf) (4th ed.). Springer.
