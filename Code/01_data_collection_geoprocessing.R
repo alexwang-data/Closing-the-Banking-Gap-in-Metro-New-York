@@ -1,5 +1,5 @@
 ## Part 1: Data Collection and Geoprocessing____________________________________
-# Data accessed: November 2026
+# Data accessed: December 2026
 
 
 # This script:
@@ -159,6 +159,9 @@ acs_variables <- c(
 )
 
 # pull tract-level ACS data: yr 2019 - 2023
+# in 2023, Pike County PA, was removed from the CBSA
+# here, I include PA to account for historical boundaries
+
 acs_data <- get_acs(geography = "tract",
                     state = c("NY", "NJ", "PA"),
                     variables = acs_variables,
