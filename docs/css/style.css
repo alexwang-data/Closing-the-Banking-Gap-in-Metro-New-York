@@ -75,7 +75,7 @@ html, body { margin: 0; height: 100%; }
 
 /* ---- info card (top-right) ---- */
 .info-card {
-  background: rgba(255,255,255,0.95); border-radius: 6px; padding: 14px 16px; width: 280px;
+  background: rgba(255,255,255,0.95); border-radius: 6px; padding: 14px 16px; width: 320px;
   font: 12px Helvetica, Arial, sans-serif; color: #222; box-shadow: 0 0 0 2px rgba(0,0,0,0.08);
   max-height: 80vh; overflow-y: auto; box-sizing: content-box;
 }
