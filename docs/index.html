@@ -63,14 +63,14 @@
 
     <details>
       <summary>Why This Map</summary>
-      <p>Physical access to banking services has been shrinking across the U.S. for over a decade. A Federal Reserve Bank of Philadelphia study found that from 2019 to 2023, <b>New York, New Jersey, and Pennsylvania were among the five states that lost the most bank branches</b>, the three states that metro New York spans.</p>
-      <p>The Federal Reserve’s Banking Deserts Dashboard measures banking access using distance-based buffers around neighborhood population centers. However, a circle can’t show how people actually travel or what they find closer to home. Researchers have also examined the <i>spatial void hypothesis</i>, the idea that alternative financial services locate where mainstream services are scarce. I built this map to see where access is weakest, and where expanded banking services could address the greatest unmet needs.</p>
+      <p>Physical access to banking services has been declining across the U.S. for over a decade. A Federal Reserve Bank of Philadelphia study found that between 2019 to 2023, <b>New York and New Jersey, the two states that metro New York spans, were among the five states that lost the most bank branches.</b></p>
+      <p>The Federal Reserve’s Banking Deserts Dashboard measures banking access using distance-based buffers around neighborhood population centers. However, a circle can’t show how people actually travel or what they find closer to home. Researchers have also examined the <i>spatial void hypothesis</i>, the idea that alternative financial services locate where mainstream services are scarce. <b>Contrary to this hypothesis, this study found that mainstream and alternative financial services tend to coexist in metro New York, suggesting that the physical presence of mainstream banking services does not necessarily translate into financial inclusion.</b> This map shows where access is weakest, and where expanded banking services or financial programs could address the greatest unmet needs.</p>
       
-      <p>This study makes four contributions:</p>
+      <p>The study makes four contributions:</p>
       <ol>
         <li>It measures access by <b>where people live and how they travel</b>, from each tract&rsquo;s population center along the real street network, using walking routes where many households have no car and driving routes in car-dependent areas.</li>
         <li>It <b>looks beyond banking deserts</b> to neighborhoods where pawnshops and check cashers outnumber banks and credit unions, areas that account for most underserved residents identified in this study.</li>
-        <li>It <b>models mainstream and alternative services side by side</b> using negative binomial regression, comparing how the same neighborhood characteristics relate to the distribution of each.</li>
+        <li>It <b>models mainstream and alternative services side by side</b> using negative binomial regression, comparing how the same neighborhood characteristics relate to each, and <b>tests the spatial void hypothesis</b> by adding mainstream presence to the alternative services model.</li>
         <li>It <b>ranks underserved tracts with a priority score</b> and presents them in an interactive web map, giving policymakers, planners, and community lenders a practical starting point for advancing financial inclusion.</li>
       </ol>
     </details>
@@ -80,6 +80,7 @@
       <p><b>About 2 million residents are underserved.</b> Roughly 433,000 people live in 113 banking desert tracts, and another 1.6 million live in 373 tracts where alternative services outnumber mainstream ones. Together, that is about 1 in 10 metro residents, almost all in neighborhoods where many households don&rsquo;t own a car.</p>
       <p><b>Fewer mainstream services in Black, low-income, and transit-dependent neighborhoods.</b> Holding other factors equal, every 10 percentage points more Black residents is associated with 14% fewer banks and credit unions, or about 50% fewer when the share rises from 10% to 60%.</p>
       <p><b>More alternative services in immigrant and Hispanic neighborhoods.</b> Every 10 points more foreign-born residents is associated with 13% more pawnshops and check cashers. Every 10 points more Hispanic residents is associated with 9% more alternative services and 6% fewer mainstream branches.</p>
+      <p><b>Alternative services tend to coexist with mainstream services, challenging the spatial void hypothesis.</b> A doubling of bank and credit union count is associated with 88% more pawnshops and check cashers. After controlling for mainstream service availability, alternative services remain more common in Black, Hispanic, immigrant, and transit-dependent neighborhoods.</p>
     </details>
 
     <details>
@@ -95,12 +96,12 @@
 
       <h4>Priority Score</h4>
       <div class="ic-formula">Score = (Poverty + AFS Nearby + Population) / 3</div>
-      <p>Poverty reflects households most likely to be unbanked and hit hardest by fees. AFS shows where residents already pay for costly alternatives. Population reflects how many people a new branch could serve.</p>
+      <p>Poverty reflects potential financial vulnerability and the burden of financial service fees. AFS shows where residents already pay for costly alternatives. Population reflects the number of residents who could benefit from improved financial services.</p>
       <p>Each factor is a percentile rank from 0 to 1, ranked within each tier (Banking Desert or AFS Majority). Because the factors use different units (percent, number of shops, number of people), percentile ranks put them on equal footing and no extreme value can tip the score, similar to the approach of the CDC Social Vulnerability Index.</p>
       <p>Scores are grouped into four classes: Low (0&ndash;0.25), Moderate (0.25&ndash;0.50), High (0.50&ndash;0.75), and Very High (0.75&ndash;1). The top 10% of each tier is outlined:</p>
       <ul>
-        <li><b>Banking Desert:</b> the strongest candidates for a new bank or credit union branch.</li>
-        <li><b>AFS Majority:</b> the strongest candidates for programs that help residents move out of alternative financial services.</li>
+        <li><b>Banking Desert:</b> Priority candidates for new bank or credit union branches.</li>
+        <li><b>AFS Majority:</b> Priority candidates for financial inclusion programs that expand access to affordable mainstream financial services.</li>
       </ul>
 
       <h4>Notes</h4>
@@ -115,36 +116,38 @@
       <p class="ic-src">FDIC Summary of Deposits, 2023; NCUA Call Report, 2023; NYC DCWP, NYS DFS, NJ DOBI, and OpenStreetMap (accessed November 2026); U.S. Census Bureau, ACS 2019&ndash;2023 5-Year Estimates and 2020 Centers of Population.</p>
     </details>
 
-    <details>
+        <details>
       <summary>Negative Binomial Regression Results</summary>
       <p>Incidence rate ratios per 10-point increase. Below 1 = fewer establishments, above 1 = more.</p>
       <table class="reg-table">
-        <tr><th></th><th>Banks &amp; CUs</th><th>Pawns &amp; CCs</th></tr>
+        <tr><th></th><th>Banks &amp; CUs</th><th>Pawns &amp; CCs</th><th>Spatial Void</th></tr>
 
-        <tr class="rsec"><td colspan="3">Predictors</td></tr>
-        <tr><td class="rl">Black</td><td>0.86***<span class="ci">[0.83, 0.89]</span></td><td>1.02<span class="ci">[0.96, 1.07]</span></td></tr>
-        <tr><td class="rl">Hispanic</td><td>0.94**<span class="ci">[0.91, 0.98]</span></td><td>1.09**<span class="ci">[1.02, 1.17]</span></td></tr>
-        <tr><td class="rl">Asian</td><td>1.01<span class="ci">[0.97, 1.06]</span></td><td>0.96<span class="ci">[0.88, 1.05]</span></td></tr>
-        <tr><td class="rl">Foreign-born</td><td>1.03<span class="ci">[0.98, 1.08]</span></td><td>1.13**<span class="ci">[1.04, 1.23]</span></td></tr>
-        <tr><td class="rl">Poverty</td><td>0.93*<span class="ci">[0.86, 0.99]</span></td><td>1.06<span class="ci">[0.95, 1.18]</span></td></tr>
-        <tr><td class="rl">Bachelor&rsquo;s+</td><td>1.14***<span class="ci">[1.10, 1.18]</span></td><td>0.94<span class="ci">[0.88, 1.01]</span></td></tr>
-        <tr><td class="rl">Transit Commuters</td><td>0.81***<span class="ci">[0.79, 0.84]</span></td><td>1.04<span class="ci">[0.99, 1.10]</span></td></tr>
-        <tr><td class="rl">Renters</td><td>1.17***<span class="ci">[1.14, 1.20]</span></td><td>1.16***<span class="ci">[1.10, 1.23]</span></td></tr>
-        <tr><td class="rl">Median Age (per 10 yrs)</td><td>1.23***<span class="ci">[1.14, 1.32]</span></td><td>0.90<span class="ci">[0.77, 1.04]</span></td></tr>
-        <tr><td class="rl">Log Population</td><td>1.95***<span class="ci">[1.75, 2.17]</span></td><td>1.63***<span class="ci">[1.32, 2.00]</span></td></tr>
+        <tr class="rsec"><td colspan="4">Predictors</td></tr>
+        <tr><td class="rl">Black</td><td>0.86***<span class="ci">[0.83, 0.89]</span></td><td>1.02<span class="ci">[0.96, 1.08]</span></td><td>1.06*<span class="ci">[1.01, 1.13]</span></td></tr>
+        <tr><td class="rl">Hispanic</td><td>0.94**<span class="ci">[0.91, 0.98]</span></td><td>1.09**<span class="ci">[1.02, 1.17]</span></td><td>1.12***<span class="ci">[1.05, 1.20]</span></td></tr>
+        <tr><td class="rl">Asian</td><td>1.01<span class="ci">[0.97, 1.06]</span></td><td>0.96<span class="ci">[0.88, 1.05]</span></td><td>0.96<span class="ci">[0.88, 1.05]</span></td></tr>
+        <tr><td class="rl">Foreign-born</td><td>1.03<span class="ci">[0.98, 1.08]</span></td><td>1.13**<span class="ci">[1.04, 1.23]</span></td><td>1.13**<span class="ci">[1.04, 1.22]</span></td></tr>
+        <tr><td class="rl">Poverty</td><td>0.93*<span class="ci">[0.86, 0.99]</span></td><td>1.06<span class="ci">[0.95, 1.18]</span></td><td>1.07<span class="ci">[0.96, 1.19]</span></td></tr>
+        <tr><td class="rl">Bachelor&rsquo;s+</td><td>1.14***<span class="ci">[1.10, 1.18]</span></td><td>0.94<span class="ci">[0.88, 1.01]</span></td><td>0.90**<span class="ci">[0.83, 0.96]</span></td></tr>
+        <tr><td class="rl">Transit Commuters</td><td>0.81***<span class="ci">[0.79, 0.84]</span></td><td>1.04<span class="ci">[0.99, 1.10]</span></td><td>1.11***<span class="ci">[1.06, 1.17]</span></td></tr>
+        <tr><td class="rl">Renters</td><td>1.17***<span class="ci">[1.14, 1.20]</span></td><td>1.16***<span class="ci">[1.10, 1.23]</span></td><td>1.11***<span class="ci">[1.05, 1.17]</span></td></tr>
+        <tr><td class="rl">Median Age (per 10 yrs)</td><td>1.23***<span class="ci">[1.14, 1.32]</span></td><td>0.90<span class="ci">[0.77, 1.05]</span></td><td>0.82**<span class="ci">[0.70, 0.95]</span></td></tr>
+        <tr><td class="rl">Log Population</td><td>1.95***<span class="ci">[1.75, 2.17]</span></td><td>1.62***<span class="ci">[1.32, 1.99]</span></td><td>1.39**<span class="ci">[1.14, 1.71]</span></td></tr>
+        <tr><td class="rl">Banks &amp; CUs (per doubling)</td><td></td><td></td><td>1.88***<span class="ci">[1.70, 2.08]</span></td></tr>
 
-        <tr class="rsec"><td colspan="3">Model fit</td></tr>
-        <tr><td class="rl">N (Tracts)</td><td>4,761</td><td>4,761</td></tr>
-        <tr><td class="rl">AIC</td><td>11903.4</td><td>3492.7</td></tr>
-        <tr><td class="rl">Theta</td><td>0.859</td><td>0.861</td></tr>
-        <tr><td class="rl">Deviance Explained</td><td>18.3%</td><td>19.5%</td></tr>
-        <tr><td class="rl">DHARMa Dispersion</td><td>0.94<span class="ci">(p = 0.38)</span></td><td>0.99<span class="ci">(p = 0.96)</span></td></tr>
-        <tr><td class="rl">Zero-inflation Ratio</td><td>1.01<span class="ci">(p = 0.62)</span></td><td>1.00<span class="ci">(p = 0.92)</span></td></tr>
-        <tr><td class="rl">Max VIF</td><td>3.58<span class="ci">(Foreign-born)</span></td><td>3.56<span class="ci">(Hispanic)</span></td></tr>
-        <tr><td class="rl">Moran&rsquo;s I (Residuals)</td><td>0.000<span class="ci">(p = 0.44)</span></td><td>&minus;0.004<span class="ci">(p = 0.79)</span></td></tr>
+        <tr class="rsec"><td colspan="4">Model fit</td></tr>
+        <tr><td class="rl">N (Tracts)</td><td>4,761</td><td>4,761</td><td>4,761</td></tr>
+        <tr><td class="rl">AIC</td><td>11904.3</td><td>3500.5</td><td>3357.7</td></tr>
+        <tr><td class="rl">Theta</td><td>0.860</td><td>0.834</td><td>1.400</td></tr>
+        <tr><td class="rl">Deviance Explained</td><td>18.3%</td><td>19.5%</td><td>25.2%</td></tr>
+        <tr><td class="rl">DHARMa Dispersion</td><td>0.94<span class="ci">(p = 0.34)</span></td><td>0.98<span class="ci">(p = 0.89)</span></td><td>0.97<span class="ci">(p = 0.78)</span></td></tr>
+        <tr><td class="rl">Zero-inflation Ratio</td><td>1.01<span class="ci">(p = 0.63)</span></td><td>1.00<span class="ci">(p = 0.95)</span></td><td>1.00<span class="ci">(p = 0.90)</span></td></tr>
+        <tr><td class="rl">Max VIF</td><td>3.58<span class="ci">(Foreign-born)</span></td><td>3.56<span class="ci">(Hispanic)</span></td><td>3.84<span class="ci">(Hispanic)</span></td></tr>
+        <tr><td class="rl">Moran&rsquo;s I (Residuals)</td><td>0.005<span class="ci">(p = 0.13)</span></td><td>&minus;0.005<span class="ci">(p = 0.85)</span></td><td>&minus;0.000<span class="ci">(p = 0.51)</span></td></tr>
       </table>
       <p class="ic-src reg-note">+ p &lt; 0.1, * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</p>
       <p class="ic-src reg-note">95% CIs in brackets. White (%) is the reference category.</p>
+      <p class="ic-src reg-note">Spatial void model: the pawnshop and check casher model plus log2(banks and credit unions + 1). Its IRR is the change when bank presence doubles: above 1 means alternative lenders are more common where banks are present; below 1 supports the spatial void hypothesis.</p>
       <p class="ic-src reg-note">VIF below 5 indicates no concerning multicollinearity.</p>
       <p class="ic-src reg-note">Moran&rsquo;s I uses randomized quantile residuals (DHARMa); values near 0 with p &gt; 0.05 indicate no remaining spatial autocorrelation.</p>
     </details>
