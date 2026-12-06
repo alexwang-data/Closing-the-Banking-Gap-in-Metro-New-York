@@ -3,12 +3,17 @@
 
 # This Script:
 ## 1) Fits a Poisson model and checks for overdispersion
-## 2) Fits negative binomial models for bank + credit union and pawnshop + check casher counts
-## 3) Check model assumptions: multicollinearity (VIF), influential outliers (Cook's distance), 
+## 2) Fits negative binomial models for bank + credit union and pawnshop + check casher counts,
+##    plus a spatial void model that adds log2(bank + credit union count +1)
+##    to the pawnshop + check casher model
+## 3) Checks model assumptions: multicollinearity (VIF), influential outliers (Cook's distance), 
 ##    dispersion and zero inflation (DHARMa simulated residuals)
-## 4) Tests model residuals for spatial autocorrelation (Moran's I with queen contiguity spatial weight matrix)
-## 5) Builds the regression results table (incident rate ratios per 10 points)
-## 6) Plots Moran's I scatterplots and a 2x2 static map of banking, AFS, and population patterns
+## 4) Tests residuals from all three models for spatial autocorrelation 
+##    (Moran's I with queen contiguity spatial weight matrix)
+## 5) Builds the regression results table (incident rate ratios per 10 points;
+##    bank + credit union IRR per doubling in the spatial void model)
+## 6) Plots Moran's I scatterplots for all three models and a 2x2 static map of
+##    banking, AFS, and population patterns
 
 # Inputs:
 ## Output/acs_data.rds                      all CBSA tracts with geometry, ACS variables, and counts (from script 01)
@@ -117,14 +122,27 @@ nb_main <- MASS::glm.nb(
   data = model_df
 )
 
-# negative binomial model summary: check theta in both
-summary(nb_afs)                                                                 # theta = 0.83, under 1 indicates overdispersion relative to a poisson model
+# negative binomial model: spatial void
+nb_void <- MASS::glm.nb(
+  n_afs ~ med_age + poverty_pct + bach_or_higher_pct + public_transit_pct + black_pct + asian_pct +
+    hispanic_pct + foreign_born_pct + renter_pct + log_total_population
+  + log(n_main + 1),                                                            # log of banks + CUs (+1 because many tracts have 0)
+  data = model_df
+)
+
+# negative binomial model summary: check theta
+# small (below 1) = strong overdispersion, variance much larger than the mean
+# moderate (about 1-10) = mid to moderate overdispersion
+# very large (hundreds or thousands) = no overdispersion
+
+summary(nb_afs)                                                                 # theta = 0.83
 summary(nb_main)                                                                # theta = 0.86
+summary(nb_void)                                                                # theta = 1.4
 
 # negative binomial model: calculate pseudo R-squared
-1 - nb_afs$deviance / nb_afs$null.deviance                                      # 0.19
+1 - nb_afs$deviance / nb_afs$null.deviance                                      # 0.20
 1 - nb_main$deviance / nb_main$null.deviance                                    # 0.18
-
+1 - nb_void$deviance / nb_void$null.deviance                                    # 0.25
 
 
 # Model Diagnostics_____________________________________________________________
@@ -132,7 +150,7 @@ summary(nb_main)                                                                
 # negative binomial model - assumption 1: variance inflation factor
 vif(nb_afs)                                                                     # all under 5                     
 vif(nb_main)                                                                    # all under 5
-
+vif(nb_void)                                                                    # all under 5
 
 
 # negative binomial model - assumption 2: influential observations
@@ -144,6 +162,9 @@ cooks_main <- cooks.distance(nb_main)
 max(cooks_main)                                                                 # 0.09
 sum(cooks_main > 4 / nrow(model_df))
 
+cooks_void <- cooks.distance(nb_void) 
+max(cooks_void)                                                                 # 0.03
+sum(cooks_void > 4 / nrow(model_df))
 
 
 # negative binomial model - assumption 3: DHARMa simulated residuals for dispersion and zero inflation
@@ -154,23 +175,25 @@ set.seed(42)                                                                    
 
 sim_afs <- simulateResiduals(nb_afs, n = 1000)                                  # pawns and check cashers
 sim_main <- simulateResiduals(nb_main, n = 1000)                                # banks and credit unions
-
+sim_void <- simulateResiduals(nb_void, n = 1000)                                # spatial void
 
 
 # plot residuals
 plot(sim_afs)                                                                   # diagonal line and flat line
 plot(sim_main)                                                                  # the residual vs predicted plot shows small quantile deviations, median and top 75 percentile wiggles a little but small, and make sense given the sample size
+plot(sim_void)                                                                  # no significant issues
 
 
 # test dispersion after modeling
 testDispersion(sim_afs)                                                         # 1 = perfect spread
 testDispersion(sim_main)                                                        # 0.94 = very close to a perfect spread, 0.94 vs 1
+testDispersion(sim_void)                                                        # 0.97 = very close to a perfect spread, 0.97 vs 1
 
 
 # test zero inflation
 testZeroInflation(sim_afs)                                                      # 1 = the model handles the zeros well (tracts with 0 shops)
 testZeroInflation(sim_main)                                                     # 1 = the model handles the zeros well, predicts about the right number of zeros. (some tracts have 0 pawnshops, banks, etc)
-
+testZeroInflation(sim_void)                                                     # 1 = the model handles the zeros well
 
 
 # Spatial Autocorrelation of Residuals__________________________________________
@@ -219,6 +242,7 @@ var <- "med_age + poverty_pct + bach_or_higher_pct + public_transit_pct +
 
 nb_afs  <- MASS::glm.nb(as.formula(paste("n_afs  ~", var)), data = nb_df)
 nb_main <- MASS::glm.nb(as.formula(paste("n_main ~", var)), data = nb_df)
+nb_void <- MASS::glm.nb(as.formula(paste("n_afs  ~", var, "+ log(n_main + 1)")), data = nb_df)
 
 
 # quantile residuals (DHARMa)
@@ -226,20 +250,24 @@ set.seed(42)                                                                    
 
 sim_afs  <- simulateResiduals(nb_afs,  n = 1000)                                # pawnshops & check cashers 
 sim_main <- simulateResiduals(nb_main, n = 1000)                                # banks & credit unions
+sim_void <- simulateResiduals(nb_void, n = 1000)                                # spatial void
 
 # convert from 0–1 scale to normal scale
 spatial_df$resid_afs  <- qnorm(pmin(pmax(residuals(sim_afs),  0.001), 0.999))
 spatial_df$resid_main <- qnorm(pmin(pmax(residuals(sim_main), 0.001), 0.999))
+spatial_df$resid_void <- qnorm(pmin(pmax(residuals(sim_void), 0.001), 0.999))
 
 # Moran's I on the residuals
 moran_afs  <- moran.test(spatial_df$resid_afs,  listweights, zero.policy = TRUE)
 moran_main <- moran.test(spatial_df$resid_main, listweights, zero.policy = TRUE)
+moran_void <- moran.test(spatial_df$resid_void, listweights, zero.policy = TRUE)
 
-moran_afs                                                                       # p = 0.6, not significant
-moran_main                                                                      # p = 0.3, not significant
+moran_afs                                                                       # not significant
+moran_main                                                                      # not significant
+moran_void                                                                      # not significant
 
 
-# Moran’s I computed on randomized quantile residuals (Dunn & Smyth, 1996) indicated no remaining spatial autocorrelation in either the mainstream (I = 0.002, p = 0.30) or afs model (I = -0.002, p = 0.61).
+# Moran’s I computed on randomized quantile residuals (Dunn & Smyth, 1996) indicated no remaining spatial autocorrelation in either the mainstream, afs, or the void model.
 
 
 
@@ -256,17 +284,21 @@ nb_df_10 <- nb_df %>%
 # refit on rescaled data
 nb_main_10 <- MASS::glm.nb(as.formula(paste("n_main ~", var)), data = nb_df_10)
 nb_afs_10  <- MASS::glm.nb(as.formula(paste("n_afs  ~", var)), data = nb_df_10)
+nb_void_10 <- MASS::glm.nb(as.formula(paste("n_afs  ~", var, "+ log2(n_main + 1)")), data = nb_df_10)  # spatial void test (log2: 1 unit = doubling of banks + CUs)
 
 # add DHARMa diagnostics
 set.seed(42)                                                                    # makes results reproducible, same simulated residuals every run
 
 sim_main <- simulateResiduals(nb_main_10, n = 1000)                             # banks & credit unions
 sim_afs  <- simulateResiduals(nb_afs_10,  n = 1000)                             # pawnshops & check cashers
+sim_void <- simulateResiduals(nb_void_10, n = 1000)                             # spatial void model
 
 disp_main <- testDispersion(sim_main,    plot = FALSE)
 disp_afs  <- testDispersion(sim_afs,     plot = FALSE)
+disp_void <- testDispersion(sim_void,    plot = FALSE)
 zi_main   <- testZeroInflation(sim_main, plot = FALSE)
 zi_afs    <- testZeroInflation(sim_afs,  plot = FALSE)
+zi_void   <- testZeroInflation(sim_void, plot = FALSE)
 
 
 
@@ -298,13 +330,22 @@ extra_gof_nb <- data.frame(
     fmt_test(disp_afs),
     fmt_test(zi_afs)
   ),
+  "Pawnshops & Check Cashers (Spatial Void)" = c(
+    nobs(nb_void_10),
+    sprintf("%.1f", AIC(nb_void_10)),
+    sprintf("%.3f", nb_void_10$theta),
+    sprintf("%.1f%%", 100 * dev_exp(nb_void_10)),
+    fmt_test(disp_void),
+    fmt_test(zi_void)
+  ),
   check.names = FALSE                                                           # keep column names as written (spaces and & allowed)
 )
 
 # build a table with gt
 nb_table <- modelsummary(
-  list("Banks & Credit Unions"     = nb_main_10,
-       "Pawnshops & Check Cashers" = nb_afs_10),
+  list("Banks & Credit Unions"                    = nb_main_10,
+       "Pawnshops & Check Cashers"                = nb_afs_10,
+       "Spatial Void"                             = nb_void_10),
   exponentiate = TRUE,
   statistic    = "[{conf.low}, {conf.high}]",
   stars        = TRUE,
@@ -319,7 +360,8 @@ nb_table <- modelsummary(
     "public_transit_pct"   = "Public Transit Commuters",
     "renter_pct"           = "Renter-Occupied Housing",
     "med_age"              = "Median Age (per 10 years)",
-    "log_total_population" = "Log Total Population"
+    "log_total_population" = "Log Total Population",
+    "log2(n_main + 1)"     = "Log2 Banks & Credit Unions (per doubling)"        
   ),
   gof_omit = ".*",
   add_rows = extra_gof_nb,
@@ -331,6 +373,9 @@ nb_table <- modelsummary(
   ) %>%
   tab_source_note(
     "Note: Values above 1 indicate more establishments; below 1, fewer (e.g., 0.86 = 14% fewer). 95% confidence intervals in brackets. Percentage variables scaled per 10 points; median age per 10 years. White (%) is the omitted reference category. DHARMa dispersion and zero-inflation ratios near 1 with non-significant p-values indicate adequate fit."
+  ) %>%
+  tab_source_note(
+    "Spatial void model: adds the log2-transformed count of banks and credit unions (+1) to test whether alternative financial services are more common where mainstream services are scarce. An IRR above 1 suggests spatial coexistence, while an IRR below 1 supports the spatial void hypothesis."
   ) %>%
   tab_source_note(
     "Source: FDIC Summary of Deposits, 2023; NCUA Call Report Data, 2023; NYC DCWP; NYS DFS; NJ DOBI; OpenStreetMap, 2026; U.S. Census Bureau, 2019–2023 ACS 5-Year Estimates."
@@ -355,7 +400,7 @@ nb_table <- modelsummary(
     table.font.names = "Times New Roman",
     heading.align = "center",
     source_notes.font.size = 9,
-    table.width = px(650)
+    table.width = px(850)                                                       # wider for three columns
   )
 
 nb_table
@@ -365,18 +410,20 @@ gtsave(nb_table, here::here("Output", "nb_table.png"))
 
 
 # Moran's I Scatterplots________________________________________________________
+# (uses moran_void and spatial_df$resid_void from the Spatial Autocorrelation section)
 
 # build the labels for the plots
 lab_afs  <- sprintf("Moran's I = %.3f (p = %.2f)",
                     moran_afs$estimate[1],  moran_afs$p.value)
 lab_main <- sprintf("Moran's I = %.3f (p = %.2f)",
                     moran_main$estimate[1], moran_main$p.value)
+lab_void <- sprintf("Moran's I = %.3f (p = %.2f)",
+                    moran_void$estimate[1], moran_void$p.value)
 
 
 # standardize for proper quadrants around 0 (so 0 means average, positive means above average, and negative means below average)
 # in the scatterplot, if points cluster, for ex, top-right or bottom-left, then the model's mistakes are clustered in space
 # if the points form a round cloud with a flat line, the model's surprises are scattered randomly, with no geographic clusters
-
 
 # standardize residuals and store as a new column
 spatial_df$resid_afs_std      <- as.numeric(scale(spatial_df$resid_afs))
@@ -390,10 +437,17 @@ spatial_df$resid_main_std     <- as.numeric(scale(spatial_df$resid_main))
 spatial_df$lag_resid_main_std <- lag.listw(listweights, spatial_df$resid_main_std, zero.policy = TRUE)
 
 
+# standardize residuals and store as a new column
+spatial_df$resid_void_std     <- as.numeric(scale(spatial_df$resid_void))
+# calculate spatial lag of residuals
+spatial_df$lag_resid_void_std <- lag.listw(listweights, spatial_df$resid_void_std, zero.policy = TRUE)
+
+
 # check slope of lag vs residual should equal Moran's I
 # use lm to fit a straight line through the points
-coef(lm(lag_resid_afs_std  ~ resid_afs_std,  data = spatial_df))[2]             # -0.0016 (Moran's I)
-coef(lm(lag_resid_main_std ~ resid_main_std, data = spatial_df))[2]             # 0.0023  (Moran's I)
+coef(lm(lag_resid_afs_std  ~ resid_afs_std,  data = spatial_df))[2]             # Moran's I (pawnshops & check cashers)
+coef(lm(lag_resid_main_std ~ resid_main_std, data = spatial_df))[2]             # Moran's I (banks & credit unions)
+coef(lm(lag_resid_void_std ~ resid_void_std, data = spatial_df))[2]             # Moran's I (spatial void model)
 
 
 # afs residuals
@@ -440,8 +494,30 @@ moran_resid_main <- ggplot(spatial_df,
   )
 
 
+# spatial void residuals
+moran_resid_void <- ggplot(spatial_df,
+                           aes(x = resid_void_std, y = lag_resid_void_std)) +
+  geom_pointdensity(size = 0.6, shape = 16, show.legend = FALSE) +              # dense area = darker
+  scale_color_gradient(low = "grey85", high = "grey15") +                       # light = sparse, dark = dense
+  geom_smooth(method = "lm",
+              color = scales::alpha("#8E5A8B", 0.6), se = FALSE) +              # fit a regression line (plum)
+  coord_cartesian(xlim = c(-3.5, 3.5), ylim = c(-2, 2)) +                       # zoom the view to a symmetric range without dropping any data
+  annotate("text", x = Inf, y = -Inf, hjust = 1.05, vjust = -3,
+           label = lab_void, family = "Tahoma", size = 3) +
+  labs(
+    title = "Spatial Void Model",
+    x = "Standardized Residuals",
+    y = "Spatially Lagged Residuals"
+  ) +
+  theme_minimal() +
+  theme(
+    text = element_text(family = "Tahoma", size = 8),
+    plot.title = element_text(hjust = 0.5)
+  )
+
+
 # assemble the plots with patchwork
-moran_plots <- (moran_resid_main | moran_resid_afs) +
+moran_plots <- (moran_resid_main | moran_resid_afs | moran_resid_void) +
   plot_annotation(
     title = "Spatial Autocorrelation of Model Residuals",
     caption = "Randomized quantile residuals (DHARMa) from negative binomial models.\nSource: FDIC Summary of Deposits, 2023; NCUA Call Report Data, 2023; NYC DCWP; NYS DFS; NJ DOBI; OpenStreetMap, 2026; U.S. Census Bureau, 2019–2023 ACS 5-Year Estimates.",
@@ -456,8 +532,7 @@ moran_plots <- (moran_resid_main | moran_resid_afs) +
 moran_plots
 
 ggsave(here::here("Output", "moran_residual_plots.png"), moran_plots,
-                  width = 8, height = 4, dpi = 300, bg = "white")
-
+       width = 12, height = 4, dpi = 300, bg = "white")                         # wider for three panels
 
 
 # 2x2 Choropleth Map____________________________________________________________
