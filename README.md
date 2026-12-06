@@ -39,6 +39,19 @@ Clone the repository and follow the instructions in `Code/01.*.R` to set up the 
 
 Each script installs and loads its own packages and checks for its input files before running. Because the outputs of every script are included in `Output/`, you can run any script on its own.
 
+## 📊 Data
+|---|---|---|
+| FDIC Summary of Deposits | Bank branch locations | 2023 |
+| NCUA Call Report | Credit union locations | 2023 |
+| NYC Department of Consumer and Worker Protection (DCWP) | Licensed pawnshops and check cashers in NYC | Accessed November 2026 |
+| NYS Department of Financial Services (DFS) | Licensed check cashers in New York State | Accessed November 2026 |
+| NJ Department of Banking and Insurance (DOBI) | Licensed check cashers in New Jersey | Accessed November 2026 |
+| OpenStreetMap | Pawnshops outside NYC; walking and driving street networks | Accessed November 2026 |
+| U.S. Census Bureau, ACS 5-Year Estimates | Tract demographics, income, commuting, and car ownership | 2019–2023 |
+| U.S. Census Bureau, Centers of Population | Tract population centers used as trip origins | 2020 |
+
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License.
+
 ## 📚 References
 
 ### Access and Banking Deserts
