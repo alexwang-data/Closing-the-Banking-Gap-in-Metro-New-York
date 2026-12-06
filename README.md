@@ -45,18 +45,25 @@ FDIC Summary of Deposits; 2023 Bank branch locations<br>
 https://banks.data.fdic.gov/bankfind-suite/bulkData/bulkDataDownload
 
 NCUA Call Report; 2023 Credit Union Locations<br>
+https://www.ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data
 
-NYC Department of Consumer and Worker Protection (DCWP); Licensed pawnshops and check cashers in NYC; Accessed November 2026<br>
+NYC Department of Consumer and Worker Protection (DCWP); Licensed pawnshops and check cashers in NYC, Accessed December 2026<br>
+https://data.cityofnewyork.us/d/w7w3-xahh
 
-NYS Department of Financial Services (DFS); Licensed check cashers in New York State; Accessed November 2026<br>
+NYS Department of Financial Services (DFS); Licensed check cashers in New York State, Accessed December 2026<br>
+https://www.dfs.ny.gov/who_we_supervise
 
-NJ Department of Banking and Insurance (DOBI); Licensed check cashers in New Jersey; Accessed November 2026<br>
+NJ Department of Banking and Insurance (DOBI); Licensed check cashers in New Jersey, Accessed December 2026<br>
+https://nj.gov/dobi/banklicensing/checkcasher.html
 
-OpenStreetMap; Pawnshops outside NYC; walking and driving street networks; Accessed November 2026
+OpenStreetMap; Pawnshops outside NYC, walking and driving street networks, Accessed December 2026
+https://www.openstreetmap.org
 
 U.S. Census Bureau; 2019-2023 ACS 5-Year Estimates, Tract Demographics<br>
+https://www.census.gov/data/developers/data-sets/acs-5year.html
 
 U.S. Census Bureau; 2020 Centers of Population, Tract population centers used as trip origins
+https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html
 
 Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License.
 
