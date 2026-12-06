@@ -47,8 +47,8 @@ NYC Department of Consumer and Worker Protection (DCWP); [Licensed Pawnshops and
 NYS Department of Financial Services (DFS); [Licensed Check Cashers in New York State](https://www.dfs.ny.gov/who_we_supervise), Accessed December 2026<br>
 NJ Department of Banking and Insurance (DOBI); [Licensed Pawnshops and Check Cashers in New Jersey](https://www-dobi.nj.gov/DOBI_LicSearch/bnkSearch.jsp), Accessed December 2026<br>
 OpenStreetMap; [Pawnshops Outside NYC, Walking and Driving Street Networks](https://www.openstreetmap.org), Accessed December 2026<br>
-U.S. Census Bureau; [2019–2023 ACS 5-Year Estimates, Tract Demographics](https://www.census.gov/data/developers/data-sets/acs-5year.html)<br>
-U.S. Census Bureau; [2020 Centers of Population, Tract Population Centers Used as Trip Origins](https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html)
+U.S. Census Bureau; [2019–2023 ACS 5-Year Estimates](https://www.census.gov/data/developers/data-sets/acs-5year.html), Tract Demographics<br>
+U.S. Census Bureau; [2020 Centers of Population](https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html), Tract Population Centers Used as Trip Origins
 
 Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License.
 
