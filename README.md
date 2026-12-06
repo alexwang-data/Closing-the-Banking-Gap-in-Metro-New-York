@@ -18,6 +18,16 @@ The study makes four contributions:
 3. It **models mainstream and alternative services side by side** using negative binomial regression, comparing how the same neighborhood characteristics relate to each, and **tests the spatial void hypothesis** by adding mainstream presence to the alternative services model.
 4. It **ranks underserved tracts with a priority score** and presents them in an interactive web map, giving policymakers, planners, and community lenders a practical starting point for advancing financial inclusion.
 
+## 🔍 Key Findings
+
+**About 2 million residents are underserved.** Roughly 433,000 people live in 113 banking desert tracts, and another 1.6 million live in 373 tracts where alternative services outnumber mainstream ones. Together, that is about 1 in 10 metro residents, almost all in neighborhoods where many households don't own a car.
+
+**Fewer mainstream services in Black, low-income, and transit-dependent neighborhoods.** Holding other factors equal, every 10 percentage points more Black residents is associated with 14% fewer banks and credit unions, or about 50% fewer when the share rises from 10% to 60%.
+
+**More alternative services in immigrant and Hispanic neighborhoods.** Every 10 points more foreign-born residents is associated with 13% more pawnshops and check cashers. Every 10 points more Hispanic residents is associated with 9% more alternative services and 6% fewer mainstream branches.
+
+**Alternative services tend to coexist with mainstream services, challenging the spatial void hypothesis.** A doubling of bank and credit union count is associated with 88% more pawnshops and check cashers. After controlling for mainstream service availability, alternative services remain more common in Black, Hispanic, immigrant, and transit-dependent neighborhoods.
+   
 ## 🐑 How to Clone
 This repository stores two large OpenStreetMap files (`Data/*.osm.pbf`) with [Git LFS](https://git-lfs.com).
 
