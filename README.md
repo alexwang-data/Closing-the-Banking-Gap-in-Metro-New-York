@@ -41,29 +41,14 @@ Each script installs and loads its own packages and checks for its input files b
 
 ## 📊 Data
 
-FDIC Summary of Deposits; 2023 Bank branch locations<br>
-https://banks.data.fdic.gov/bankfind-suite/bulkData/bulkDataDownload
-
-NCUA Call Report; 2023 Credit Union Locations<br>
-https://www.ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data
-
-NYC Department of Consumer and Worker Protection (DCWP); Licensed pawnshops and check cashers in NYC, Accessed December 2026<br>
-https://data.cityofnewyork.us/d/w7w3-xahh
-
-NYS Department of Financial Services (DFS); Licensed check cashers in New York State, Accessed December 2026<br>
-https://www.dfs.ny.gov/who_we_supervise
-
-NJ Department of Banking and Insurance (DOBI); Licensed check cashers in New Jersey, Accessed December 2026<br>
-https://nj.gov/dobi/banklicensing/checkcasher.html
-
-OpenStreetMap; Pawnshops outside NYC, walking and driving street networks, Accessed December 2026
-https://www.openstreetmap.org
-
-U.S. Census Bureau; 2019-2023 ACS 5-Year Estimates, Tract Demographics<br>
-https://www.census.gov/data/developers/data-sets/acs-5year.html
-
-U.S. Census Bureau; 2020 Centers of Population, Tract population centers used as trip origins
-https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html
+FDIC Summary of Deposits; [2023 Bank Branch Locations](https://banks.data.fdic.gov/bankfind-suite/bulkData/bulkDataDownload)<br>
+NCUA Call Report; [2023 Credit Union Locations](https://www.ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data)<br>
+NYC Department of Consumer and Worker Protection (DCWP); [Licensed Pawnshops and Check Cashers in NYC](https://data.cityofnewyork.us/d/w7w3-xahh), Accessed December 2026<br>
+NYS Department of Financial Services (DFS); [Licensed Check Cashers in New York State](https://www.dfs.ny.gov/who_we_supervise), Accessed December 2026<br>
+NJ Department of Banking and Insurance (DOBI); [Licensed Pawnshops and Check Cashers in New Jersey](https://www-dobi.nj.gov/DOBI_LicSearch/bnkSearch.jsp), Accessed December 2026<br>
+OpenStreetMap; [Pawnshops Outside NYC, Walking and Driving Street Networks](https://www.openstreetmap.org), Accessed December 2026<br>
+U.S. Census Bureau; [2019–2023 ACS 5-Year Estimates, Tract Demographics](https://www.census.gov/data/developers/data-sets/acs-5year.html)<br>
+U.S. Census Bureau; [2020 Centers of Population, Tract Population Centers Used as Trip Origins](https://www.census.gov/geographies/reference-files/time-series/geo/centers-population.html)
 
 Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License.
 
