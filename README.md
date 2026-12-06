@@ -61,3 +61,6 @@ Each script installs and loads its own packages and checks for its input files b
 - Hartig, F. (2024). [*DHARMa: Residual diagnostics for hierarchical (multi-level / mixed) regression models*](https://CRAN.R-project.org/package=DHARMa) (R package version 0.4.7).
 - Moran, P. A. P. (1950). [Notes on continuous stochastic phenomena](https://people.stat.ucla.edu/nchristo/statistics_c173_c273/moran_paper.pdf). *Biometrika, 37*(1–2), 17–23.
 - Venables, W. N., & Ripley, B. D. (2002). [*Modern applied statistics with S*](https://www.mimuw.edu.pl/~pokar/StatystykaMgr/Books/VenablesRipley_ModernAppliedStatisticsS02.pdf) (4th ed.). Springer.
+
+### Acknowledgments
+- Lauermann, J., Viggiani, A., Wu, Y., & Smash, N. (2026). [National Gentrification Intensity Map: Mapping gentrification across US communities, 1970 to 2020](https://doi.org/10.1080/00330124.2026.2625975). *The Professional Geographer*.
