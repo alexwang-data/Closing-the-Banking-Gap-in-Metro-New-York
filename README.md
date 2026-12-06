@@ -35,6 +35,6 @@ git clone https://github.com/alexwang-data/Closing-the-Banking-Gap-in-Metro-New-
 Normally, users don't need the `.osm.pbf` files. Script 03 reads the saved results in `Output/walk_df.rds` and `Output/drive_df.rds` and only uses the street networks if you delete those `.rds` files to rebuild the network analysis.
 
 ## 🔁 How to Replicate
-Clone the repository and follow the instructions in `Code/01.*.R` to set up the API keys.
+Clone the repository and follow the instructions in `Code/01.*.R` to set up the API keys in .Renviron.
 
 Each script installs and loads its own packages and checks for its input files before running. Because the outputs of every script are included in `Output/`, you can run any script on its own.
