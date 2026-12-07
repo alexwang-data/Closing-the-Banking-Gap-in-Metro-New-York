@@ -95,7 +95,7 @@ Basemap © [CARTO](https://carto.com/attributions). Map data © [OpenStreetMap](
 - Moreno, C., Allam, Z., Chabaud, D., Gall, C., & Pratlong, F. (2021). [Introducing the "15-minute city": Sustainability, resilience and place identity in future post-pandemic cities](https://doi.org/10.3390/smartcities4010006). *Smart Cities, 4*(1), 93–111.
 
 ### Statistical Methods
-- Cameron, A. C., & Trivedi, P. K. (2013). [*Regression analysis of count data*](https://api.pageplace.de/preview/DT0400.9781107710849_A24418254/preview-9781107710849_A24418254.pdf) (2nd ed.). Cambridge University Press.
+- Cameron, A. C., & Trivedi, P. K. (2013). [*Regression analysis of count data*](https://www.cambridge.org/core/books/regression-analysis-of-count-data/2AB83B406C5798030F7C91ECC99B1BE4) (2nd ed.). Cambridge University Press.
 - Dunn, P. K., & Smyth, G. K. (1996). [Randomized quantile residuals](https://gksmyth.github.io/pubs/residual.pdf). *Journal of Computational and Graphical Statistics, 5*(3), 236–244.
 - Flanagan, B. E., Gregory, E. W., Hallisey, E. J., Heitgerd, J. L., & Lewis, B. (2011). [A social vulnerability index for disaster management](https://stacks.cdc.gov/view/cdc/134506). *Journal of Homeland Security and Emergency Management, 8*(1), Article 3.
 - Hartig, F. (2024). [*DHARMa: Residual diagnostics for hierarchical (multi-level / mixed) regression models*](https://CRAN.R-project.org/package=DHARMa) (R package version 0.4.7).
