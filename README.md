@@ -27,6 +27,23 @@ The study makes four contributions:
 **More alternative services in immigrant and Hispanic neighborhoods.** Every 10 points more foreign-born residents is associated with 13% more pawnshops and check cashers. Every 10 points more Hispanic residents is associated with 9% more alternative services and 6% fewer mainstream branches.
 
 **Alternative services tend to coexist with mainstream services, challenging the spatial void hypothesis.** A doubling of bank and credit union count is associated with 88% more pawnshops and check cashers. After controlling for mainstream service availability, alternative services remain more common in Black, Hispanic, immigrant, and transit-dependent neighborhoods.
+
+## 🎯 Priority Score
+
+Each underserved tract receives a priority score:
+
+**Score = (Poverty + AFS Nearby + Population) / 3**
+
+- **Poverty** reflects potential financial vulnerability and the burden of financial service fees.
+- **AFS Nearby** shows where residents already pay for costly alternatives.
+- **Population** reflects the number of residents who could benefit from improved financial services.
+
+Each factor is a percentile rank from 0 to 1, ranked within each tier (Banking Desert or AFS Majority). Because the factors use different units (percent, number of shops, number of people), percentile ranks put them on equal footing and no extreme value can tip the score, similar to the approach of the CDC Social Vulnerability Index.
+
+Scores are grouped into four classes: **Low** (0–0.25), **Moderate** (0.25–0.50), **High** (0.50–0.75), and **Very High** (0.75–1). The top 10% of each tier is outlined:
+
+- **Banking Desert:** priority candidates for new bank or credit union branches.
+- **AFS Majority:** priority candidates for financial inclusion programs that expand access to affordable mainstream financial services.
    
 ## 🐑 How to Clone
 This repository stores two large OpenStreetMap files (`Data/*.osm.pbf`) with [Git LFS](https://git-lfs.com).
