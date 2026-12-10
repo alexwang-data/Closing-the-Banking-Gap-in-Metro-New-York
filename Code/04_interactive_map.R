@@ -19,8 +19,8 @@
 ## docs/data/tracts.geojson                 tract shapes with tier, score, and popup fields
 ## docs/data/banks.geojson                  bank and credit union points
 ## docs/data/afs.geojson                    pawnshop and check casher points
-## docs/data/cbsa.geojson                   metro boundary (dashed outline)
-## docs/data/mask.geojson                   everything outside the metro (faded)
+## docs/data/cbsa.geojson                   dashed metro boundary outline
+## docs/data/mask.geojson                   fade everything outside the metro
 ## docs/data/metro.json                     metro comparison values and the starting map view
 ## Versions/package_versions_04.csv         package versions used in this script
 
