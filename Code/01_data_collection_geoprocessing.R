@@ -11,12 +11,12 @@
 ## 6) Builds the modeling data frame (percentages, logs, tract filters)
 
 # Inputs:
-## Data/ny_checkcashers.csv                 NYS DFS licensed check cashers (provided)
-## Data/nj_pawnbrokers_dedup.csv            NJ DOBI licensed pawnbrokers, deduplicated (provided)
-## Data/nj_checkcashers_dedup.csv           NJ DOBI licensed check cashers, deduplicated (provided)
-## Data/fdic_sod_2023.csv                   FDIC Summary of Deposits branches, NY/NJ/PA (downloaded on first run)
-## Data/ncua_2023_06.zip                    NCUA credit union branch data, June 2023 (downloaded on first run)
-## Data/pawn_osm_nys.rds                    OpenStreetMap pawnshops in six NYS counties (downloaded on first run)
+## Data/ny_checkcashers.csv                 NYS DFS licensed check cashers
+## Data/nj_pawnbrokers_dedup.csv            NJ DOBI licensed pawnbrokers, deduplicated
+## Data/nj_checkcashers_dedup.csv           NJ DOBI licensed check cashers, deduplicated
+## Data/fdic_sod_2023.csv                   FDIC Summary of Deposits branches, NY/NJ/PA
+## Data/ncua_2023_06.zip                    NCUA credit union branch data, June 2023
+## Data/pawn_osm_nys.rds                    OpenStreetMap pawnshops in six NYS counties
 ## APIs: Census (ACS, TIGER), NYC Open Data, OpenStreetMap, FDIC, NCUA
 ## API keys stored in .Renviron: CENSUS_API_KEY, soc_api_key_id, soc_api_key_secret
 
