@@ -21,9 +21,9 @@
 ## Data/CenPop2020_Mean_TR.txt              Census 2020 tract centers of population (downloaded on first run)
 ## API key stored in .Renviron: CENSUS_API_KEY
 
-## OpenStreetMap street networks provided in Data/
-## Data/geofabrik_new-york-latest.osm.pbf             Geofabrik OpenStreetMap extract, New York (provided)
-## Data/geofabrik_new-jersey-latest.osm.pbf           Geofabrik OpenStreetMap extract, New Jersey (provided)
+## OpenStreetMap street networks provided in Data/ via Git LFS
+## Data/geofabrik_new-york-latest.osm.pbf             Geofabrik OpenStreetMap extract, New York
+## Data/geofabrik_new-jersey-latest.osm.pbf           Geofabrik OpenStreetMap extract, New Jersey
 ## If missing, osmextract downloads them from Geofabrik, however, it is very computational heavy
 ## Both pbf are stored with Git LFS
 ## Clone with Github Desktop, or install Git LFS (https://git-lfs.com) before cloning
@@ -32,9 +32,9 @@
 # https://download.geofabrik.de/north-america/us/new-jersey-latest.osm.pbf
 
 # Outputs:
-## Output/walk_df.rds                       walking distances and times for urban tracts (cached, slow to rebuild)
-## Output/drive_df.rds                      driving distances and times for suburban tracts (cached, slow to rebuild)
-## Output/site_df.rds                       tracts with tiers and priority scores (used in script 04)
+## Output/walk_df.rds                       walking distances and times for urban tracts
+## Output/drive_df.rds                      driving distances and times for suburban tracts
+## Output/site_df.rds                       tracts with tiers and priority scores
 ## Versions/package_versions_03.csv         package versions used in this script
 
 
