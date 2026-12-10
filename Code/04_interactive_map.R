@@ -26,8 +26,8 @@
 
 # The web map itself is in docs/ (index.html, css/style.css, js/map.js)
 
-# Note: the info card text in docs/index.html (Key Findings, regression table) is written by hand.
-## If scripts 02 or 03 are rerun and results change, update those numbers to match.
+# Note: the info card text in docs/index.html (Key Findings, regression table) is manually written.
+## If scripts 02 or 03 are rerun and results change via APIs, update those numbers to match.
 
 
 
